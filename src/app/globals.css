@@ -35,6 +35,10 @@ body{word-break:keep-all;}
 .hero-carousel-indicators button:after{content:"";width:4px;height:4px;border-radius:50%;background:rgba(246,244,239,.72);transition:width 200ms ease,background-color 200ms ease;}
 .hero-carousel-indicators button.active:after{width:20px;height:1px;border-radius:0;background:#F6F4EF;}
 @media(max-width:760px){.hero-lookbook-caption{left:12px;bottom:12px;font-size:9px;padding:8px}.hero-carousel-indicators{right:12px;bottom:12px;gap:2px}.hero-carousel-indicators button{width:17px}}
+.product-info h3,.product-info .price{transition:opacity 300ms ease,text-decoration-color 300ms ease;}
+.group:hover .product-info h3,.group:focus-visible .product-info h3{opacity:.82;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px;}
+.group:hover .product-info .price,.group:focus-visible .product-info .price{opacity:.78;}
+.scene:not(.active):hover{border-color:var(--muted);}
 .wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.14em;}
 .footer-wordmark{font-size:16px;color:var(--ink);}
 

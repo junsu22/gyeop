@@ -34,7 +34,7 @@ export default function Home() {
           <span className="eyebrow">LAYERING FOR THE DAY · SEOUL</span>
           <h1>오늘의 공기를<br /><span className="hero-emphasis">겹쳐 입습니다.</span></h1>
           <p>아침과 낮, 밤 사이 달라지는 온도에 맞춰<br />오늘의 세 겹을 천천히 고릅니다.</p>
-          <Link className="button" href="#lookbook" style={{ marginTop: 18 }}>오늘의 레이어 보기　↗</Link>
+          <Link className="button group" href="#lookbook" style={{ marginTop: 18 }}>오늘의 레이어 보기　<span className="arrow-nudge inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></Link>
         </div>
         <HeroLookbookCarousel />
       </section>
@@ -43,7 +43,7 @@ export default function Home() {
         <div className="eyebrow" style={{ marginBottom: 13 }}>FIND YOUR SCENE</div>
         <div className="scenes">
           {weatherScenes.map((item) => (
-            <button key={item.id} className={`scene ${scene === item.id ? "active" : ""}`} onClick={() => setScene(item.id)}>
+            <button key={item.id} className={`scene transition-colors duration-300 ${scene === item.id ? "active" : ""}`} onClick={() => setScene(item.id)}>
               {item.name}
             </button>
           ))}
@@ -67,7 +67,7 @@ export default function Home() {
       <section className="wrap section" style={{ paddingTop: 5 }}>
         <div className="section-head">
           <div><span className="eyebrow">CURATED FOR THE SHIFT</span><h2>온도 사이의 옷들</h2></div>
-          <Link href="/shop" className="eyebrow">전체 보기 ↗</Link>
+          <Link href="/shop" className="eyebrow group">전체 보기 <span className="arrow-nudge inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></Link>
         </div>
         <div className="product-grid">{[products[0], products[2], products[4], products[6]].map((product) => <ProductCard key={product.id} product={product} />)}</div>
       </section>

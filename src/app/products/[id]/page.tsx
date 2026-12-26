@@ -48,8 +48,8 @@ export default function Detail() {
           <div className="options">
             {product.sizes.map((item) => <button key={item} disabled={unavailable(color, item)} className={`option ${size === item ? "active" : ""}`} onClick={() => setSize(item)}>{item}</button>)}
           </div>
-          <button className="button" disabled={unavailable(color, size)} style={{ width: "100%", marginTop: 27, opacity: unavailable(color, size) ? 0.45 : 1 }} onClick={() => add(product.id, color, size)}>
-            {unavailable(color, size) ? "SOLD OUT" : "장바구니에 담기"}　↗
+          <button className="button group" disabled={unavailable(color, size)} style={{ width: "100%", marginTop: 27, opacity: unavailable(color, size) ? 0.45 : 1 }} onClick={() => add(product.id, color, size)}>
+            {unavailable(color, size) ? "SOLD OUT" : "장바구니에 담기"}　<span className="arrow-nudge inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </button>
           <p className="muted" style={{ fontSize: 11, marginTop: 13 }}>50,000원 이상 무료 배송 · 7일 이내 교환/반품</p>
 
