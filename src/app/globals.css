@@ -19,4 +19,7 @@ body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}.he
 .weather-slider .time-labels button{color:inherit;opacity:.62;}
 .weather-slider .time-labels button[aria-pressed="true"]{opacity:1;font-weight:600;}
 @media(max-width:760px){.temperature-readout{gap:10px}.temperature-meta{gap:6px}.weather-badge{font-size:8px;padding:5px 6px}.temp-number{font-size:44px}}
+.product-art{height:auto;aspect-ratio:4/5;background:#F6F4EF;}
+.bundle .product-art{height:auto;aspect-ratio:4/5;}
+.product-art:after{color:rgba(24,24,22,.7);}
 
