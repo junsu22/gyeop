@@ -36,7 +36,7 @@ export default function Home() {
           <p>아침과 낮, 밤 사이 달라지는 온도에 맞춰<br />오늘의 세 겹을 천천히 고릅니다.</p>
           <Link className="button" href="#lookbook" style={{ marginTop: 18 }}>오늘의 레이어 보기　↗</Link>
         </div>
-        <HeroVisual product={products[0]} tag={active.tag} accent={accent} />
+        <HeroVisual image="/images/hero-lookbook-01.png" tag={active.tag} accent={accent} />
       </section>
 
       <section className="wrap">
