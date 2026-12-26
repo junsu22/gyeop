@@ -33,7 +33,7 @@ export default function Detail() {
       <div className="detail">
         <div className="detail-art"><ProductArt product={product} large /></div>
         <section className="detail-info">
-          <span className="eyebrow">{layerNames[product.layer]} / GYEOP. OBJECTS</span>
+          <span className="eyebrow">{layerNames[product.layer]} / GYEOP OBJECTS</span>
           <h1>{product.name}</h1>
           <p className="muted" style={{ lineHeight: 1.9 }}>{product.note}. 매일의 온도 변화에 자연스럽게 어울리는 한 겹입니다.</p>
           <div className="detail-price">{product.price.toLocaleString()}원</div>

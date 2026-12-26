@@ -25,7 +25,7 @@ export function HeroLookbookCarousel() {
     <div
       className="hero-visual hero-lookbook-carousel"
       role="region"
-      aria-label="GYEOP. 룩북"
+      aria-label="GYEOP 룩북"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -42,7 +42,7 @@ export function HeroLookbookCarousel() {
         />
       ))}
       <span className="hero-lookbook-caption" aria-live="polite">{looks[activeIndex].label}</span>
-      <div className="hero-carousel-indicators" aria-label="룩북 이미지 선택">
+      <div className="hero-carousel-indicators rounded-full bg-black/25 backdrop-blur-sm px-2.5 py-1.5" aria-label="룩북 이미지 선택">
         {looks.map((look, index) => (
           <button
             key={look.src}

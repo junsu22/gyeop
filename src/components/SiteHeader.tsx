@@ -21,7 +21,7 @@ export function SiteHeader() {
     <>
       <header className="header">
         <div className="wrap headerin">
-          <Link className="logo wordmark" href="/" aria-label="GYEOP. 홈">GYEOP.</Link>
+          <Link className="logo wordmark" href="/" aria-label="GYEOP 홈">GYEOP</Link>
           <nav className="nav">
             <Link href="/shop">SHOP</Link>
             <Link href="/#lookbook">LOOKBOOK</Link>
