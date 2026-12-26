@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { products } from "@/data/products";
 import { weatherScenes } from "@/data/weatherScenes";
-import { BundleCard, HeroVisual, ProductCard } from "@/components/StoreBits";
+import { BundleCard, ProductCard } from "@/components/StoreBits";
+import { HeroLookbookCarousel } from "@/components/HeroLookbookCarousel";
 import { WeatherHeroSlider } from "@/components/WeatherHeroSlider";
 import { getLayeredLook } from "@/lib/weatherMatch";
 
@@ -24,7 +25,6 @@ export default function Home() {
   const [scene, setScene] = useState("shift");
   const active = weatherScenes.find((item) => item.id === scene)!;
   const temperature = hours[hour].temp;
-  const accent = hour === 0 ? "#8B5A3C" : hour === 1 ? "#3D5245" : "#486375";
   const [outer, inner, bottom] = getLayeredLook(scene, temperature);
 
   return (
@@ -36,7 +36,7 @@ export default function Home() {
           <p>아침과 낮, 밤 사이 달라지는 온도에 맞춰<br />오늘의 세 겹을 천천히 고릅니다.</p>
           <Link className="button" href="#lookbook" style={{ marginTop: 18 }}>오늘의 레이어 보기　↗</Link>
         </div>
-        <HeroVisual image="/images/hero-lookbook-01.png" tag={active.tag} accent={accent} />
+        <HeroLookbookCarousel />
       </section>
 
       <section className="wrap">

@@ -28,6 +28,13 @@ body{word-break:keep-all;}
 .detail-art{width:min(100%,465px);height:auto;aspect-ratio:3/4;align-self:start;justify-self:center;}
 .detail-art .product-art{height:100%;aspect-ratio:auto;}
 @media(max-width:760px){.detail-art{width:min(100%,360px);height:auto;aspect-ratio:3/4;}}
+.hero-lookbook-carousel:before,.hero-lookbook-carousel:after{display:none;}
+.hero-lookbook-caption{position:absolute;left:18px;bottom:18px;z-index:2;padding:9px 11px;background:rgba(24,24,22,.72);color:#F6F4EF;font-size:10px;letter-spacing:.12em;}
+.hero-carousel-indicators{position:absolute;right:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:5px;}
+.hero-carousel-indicators button{width:22px;height:18px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;}
+.hero-carousel-indicators button:after{content:"";width:4px;height:4px;border-radius:50%;background:rgba(246,244,239,.72);transition:width 200ms ease,background-color 200ms ease;}
+.hero-carousel-indicators button.active:after{width:20px;height:1px;border-radius:0;background:#F6F4EF;}
+@media(max-width:760px){.hero-lookbook-caption{left:12px;bottom:12px;font-size:9px;padding:8px}.hero-carousel-indicators{right:12px;bottom:12px;gap:2px}.hero-carousel-indicators button{width:17px}}
 .wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.14em;}
 .footer-wordmark{font-size:16px;color:var(--ink);}
 
