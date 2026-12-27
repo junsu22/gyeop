@@ -14,7 +14,7 @@ const cities = {
   daejeon: { name: "대전", latitude: 36.3504, longitude: 127.3845 },
 } as const;
 
-type CityId = keyof typeof cities;
+export type WeatherCityId = keyof typeof cities;
 type OpenMeteoResponse = {
   hourly?: {
     temperature_2m?: number[];
@@ -28,7 +28,11 @@ type OpenMeteoResponse = {
 type WeatherHeroSliderProps = {
   selectedIndex: number;
   onSelect: (index: number) => void;
+  cityId: WeatherCityId;
+  onCityChange: (cityId: WeatherCityId) => void;
+  forecast: WeatherObservation[] | null;
   onWeatherUpdate: (weather: WeatherObservation) => void;
+  onForecastUpdate: (forecast: WeatherObservation[] | null) => void;
   sceneId: string;
   guide: string;
 };
@@ -58,12 +62,10 @@ function parseForecast(payload: OpenMeteoResponse): WeatherObservation[] {
   });
 }
 
-export function WeatherHeroSlider({ selectedIndex, onSelect, onWeatherUpdate, sceneId, guide }: WeatherHeroSliderProps) {
-  const [cityId, setCityId] = useState<CityId>("seoul");
-  const [liveForecast, setLiveForecast] = useState<WeatherObservation[] | null>(null);
+export function WeatherHeroSlider({ selectedIndex, onSelect, cityId, onCityChange, forecast, onWeatherUpdate, onForecastUpdate, sceneId, guide }: WeatherHeroSliderProps) {
   const [loading, setLoading] = useState(true);
   const city = cities[cityId];
-  const observations = useMemo(() => liveForecast ?? getMockHourlyWeather(sceneId), [liveForecast, sceneId]);
+  const observations = useMemo(() => forecast ?? getMockHourlyWeather(sceneId), [forecast, sceneId]);
   const selected = observations[selectedIndex] ?? observations[0];
   const timeOfDay = selectedIndex === 0 ? "morning" : selectedIndex === 1 ? "noon" : "night";
 
@@ -71,23 +73,25 @@ export function WeatherHeroSlider({ selectedIndex, onSelect, onWeatherUpdate, sc
     const controller = new AbortController();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,weather_code&timezone=Asia%2FSeoul&forecast_days=1`;
     setLoading(true);
-    setLiveForecast(null);
+    onForecastUpdate(null);
 
     fetch(url, { signal: controller.signal, cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error(`Open-Meteo returned ${response.status}`);
         return parseForecast(await response.json() as OpenMeteoResponse);
       })
-      .then((forecast) => setLiveForecast(forecast))
+      .then((observations) => {
+        if (!controller.signal.aborted) onForecastUpdate(observations);
+      })
       .catch((error: unknown) => {
-        if (error instanceof Error && error.name !== "AbortError") setLiveForecast(null);
+        if (error instanceof Error && error.name !== "AbortError") onForecastUpdate(null);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
-  }, [city.latitude, city.longitude]);
+  }, [city.latitude, city.longitude, onForecastUpdate]);
 
   useEffect(() => {
     onWeatherUpdate(selected);
@@ -105,8 +109,8 @@ export function WeatherHeroSlider({ selectedIndex, onSelect, onWeatherUpdate, sc
         <div className="weather-slider-heading">
           <span className="eyebrow">TODAY, THROUGH THE HOURS</span>
           <div className="weather-city-toggle" role="group" aria-label="날씨 도시 선택">
-            {(Object.entries(cities) as [CityId, (typeof cities)[CityId]][]).map(([id, item]) => (
-              <button key={id} type="button" className={cityId === id ? "active" : ""} aria-pressed={cityId === id} onClick={() => setCityId(id)}>
+            {(Object.entries(cities) as [WeatherCityId, (typeof cities)[WeatherCityId]][]).map(([id, item]) => (
+              <button key={id} type="button" className={cityId === id ? "active" : ""} aria-pressed={cityId === id} onClick={() => onCityChange(id)}>
                 {item.name}
               </button>
             ))}
@@ -143,7 +147,7 @@ export function WeatherHeroSlider({ selectedIndex, onSelect, onWeatherUpdate, sc
           ))}
         </div>
       </div>
-      <span className="weather-source-badge">{liveForecast ? "Open-Meteo 실측" : "샘플 데이터"}</span>
+      <span className="weather-source-badge">{forecast ? "Open-Meteo 실측" : "샘플 데이터"}</span>
     </div>
   );
 }

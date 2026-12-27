@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import type { WeatherObservation } from "@/lib/weatherMatch";
 
 const looks = [
-  { src: "/images/hero-lookbook-01.png", label: "08:00 · 9°C / LAYER STUDY 01", alt: "08:00 아침 레이어 룩북" },
-  { src: "/images/hero-lookbook-02.png", label: "13:00 · 18°C / LAYER STUDY 02", alt: "13:00 낮 레이어 룩북" },
-  { src: "/images/hero-lookbook-03.png", label: "21:00 · 11°C / LAYER STUDY 03", alt: "21:00 밤 레이어 룩북" },
+  { src: "/images/hero-lookbook-01.png", time: "09:00", sampleTemperature: 9, study: "LAYER STUDY 01", alt: "09:00 아침 레이어 룩북" },
+  { src: "/images/hero-lookbook-02.png", time: "14:00", sampleTemperature: 18, study: "LAYER STUDY 02", alt: "14:00 낮 레이어 룩북" },
+  { src: "/images/hero-lookbook-03.png", time: "21:00", sampleTemperature: 11, study: "LAYER STUDY 03", alt: "21:00 밤 레이어 룩북" },
 ];
 
-export function HeroLookbookCarousel() {
+export function HeroLookbookCarousel({ observations }: { observations: WeatherObservation[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -41,7 +42,9 @@ export function HeroLookbookCarousel() {
           style={{ opacity: activeIndex === index ? 1 : 0, objectFit: "cover", objectPosition: "top" }}
         />
       ))}
-      <span className="hero-lookbook-caption" aria-live="polite">{looks[activeIndex].label}</span>
+      <span className="hero-lookbook-caption" aria-live="polite">
+        {looks[activeIndex].time} · {observations[activeIndex]?.temperature ?? looks[activeIndex].sampleTemperature}°C / {looks[activeIndex].study}
+      </span>
       <div className="hero-carousel-indicators rounded-full bg-black/25 backdrop-blur-sm px-2.5 py-1.5" aria-label="룩북 이미지 선택">
         {looks.map((look, index) => (
           <button
