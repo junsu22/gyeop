@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { products } from "@/data/products";
 import { weatherScenes } from "@/data/weatherScenes";
 import { BundleCard, ProductCard } from "@/components/StoreBits";
 import { HeroLookbookCarousel } from "@/components/HeroLookbookCarousel";
 import { WeatherHeroSlider } from "@/components/WeatherHeroSlider";
-import { getLayeredLook } from "@/lib/weatherMatch";
+import { getLayeredLook, type WeatherObservation } from "@/lib/weatherMatch";
 
 const hours = [
-  { time: "08:00", temp: 9, label: "아침" },
-  { time: "13:00", temp: 18, label: "낮" },
+  { time: "09:00", temp: 9, label: "아침" },
+  { time: "14:00", temp: 18, label: "낮" },
   { time: "21:00", temp: 11, label: "밤" },
 ];
 const guides = [
@@ -23,9 +23,14 @@ const guides = [
 export default function Home() {
   const [hour, setHour] = useState(0);
   const [scene, setScene] = useState("shift");
+  const [weather, setWeather] = useState<WeatherObservation | null>(null);
   const active = weatherScenes.find((item) => item.id === scene)!;
-  const temperature = hours[hour].temp;
-  const [outer, inner, bottom] = getLayeredLook(scene, temperature);
+  const temperature = weather?.temperature ?? hours[hour].temp;
+  const onWeatherUpdate = useCallback((observation: WeatherObservation) => setWeather(observation), []);
+  const [outer, inner, bottom] = getLayeredLook(scene, temperature, weather ?? undefined);
+  const guide = temperature < 0
+    ? "영하 기온이에요. 메리노 니트와 울 슬랙스에 방풍 레이어를 더해 따뜻하게 입어요."
+    : scene === "shift" ? guides[hour] : active.guide;
 
   return (
     <main>
@@ -51,8 +56,9 @@ export default function Home() {
         <WeatherHeroSlider
           selectedIndex={hour}
           onSelect={setHour}
+          onWeatherUpdate={onWeatherUpdate}
           sceneId={scene}
-          guide={scene === "shift" ? guides[hour] : active.guide}
+          guide={guide}
         />
       </section>
 

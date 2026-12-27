@@ -19,6 +19,7 @@
 - TypeScript
 - Tailwind CSS 4
 - Zustand — 장바구니, 재고 상태, Mock 주문을 localStorage에 저장
+- Open-Meteo 무료 Forecast API로 서울·대전의 시간별 날씨를 표시하고, API 실패 시 샘플 데이터로 폴백
 
 ## 라우트
 

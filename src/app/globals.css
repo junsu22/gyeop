@@ -18,7 +18,7 @@ body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}.he
 .weather-badge{border:1px solid currentColor;border-radius:99px;padding:5px 8px;font-size:9px;line-height:1.2;white-space:nowrap;opacity:.78;}
 .weather-slider .time-labels button{color:inherit;opacity:.62;}
 .weather-slider .time-labels button[aria-pressed="true"]{opacity:1;font-weight:600;}
-@media(max-width:760px){.temperature-readout{gap:10px}.temperature-meta{gap:6px}.weather-badge{font-size:8px;padding:5px 6px}.temp-number{font-size:44px}}
+@media(max-width:760px){.temperature-readout{gap:10px}.temperature-meta{gap:6px;flex-wrap:wrap}.weather-badge{font-size:8px;padding:5px 6px}.temp-number{font-size:44px}}
 .product-art{height:auto;aspect-ratio:3/4;background:#F6F4EF;}
 .bundle .product-art{height:auto;aspect-ratio:3/4;}
 .product-art:after{color:rgba(24,24,22,.7);left:14px;bottom:14px;}
@@ -41,4 +41,11 @@ body{word-break:keep-all;}
 .scene:not(.active):hover{border-color:var(--muted);}
 .wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.14em;}
 .footer-wordmark{font-size:16px;color:var(--ink);}
+.weather-slider{position:relative;padding-bottom:46px;}
+.weather-slider-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.weather-city-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid currentColor;border-radius:999px;}
+.weather-city-toggle button{border:0;border-radius:999px;background:transparent;color:inherit;padding:5px 9px;font-size:10px;line-height:1;opacity:.68;}
+.weather-city-toggle button.active{background:var(--ink);color:var(--bg);opacity:1;}
+.weather-source-badge{position:absolute;right:24px;bottom:14px;font-size:9px;letter-spacing:.04em;opacity:.68;}
+@media(max-width:760px){.weather-slider{padding-bottom:42px}.weather-slider-heading{align-items:flex-start}.weather-city-toggle button{padding:5px 8px}.weather-source-badge{right:20px;bottom:12px}}
 
